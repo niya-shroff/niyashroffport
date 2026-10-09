@@ -467,12 +467,7 @@ const photoMetadataMap: Record<string, { location: string; people?: string[]; ta
         tags: ["ricky", "kelly", "jump", "action", "friends", "joyful", "fun"],
         vibe: "fun, energetic, and joyful action jump shot with Ricky and Kelly"
     },
-    "Amsterdam Aly Phone": {
-        location: "Amsterdam, Netherlands",
-        people: ["Aly"],
-        tags: ["aly", "phone", "candid", "portrait", "travel", "friend"],
-        vibe: "casual, modern street-style portrait of Aly in Amsterdam"
-    },
+
     "Budapest Blurred Memories": {
         location: "Budapest, Hungary",
         people: ["Natalie"],
@@ -509,12 +504,7 @@ const photoMetadataMap: Record<string, { location: string; people?: string[]; ta
         tags: ["brother", "family", "sunset", "silhouette", "beach", "ocean"],
         vibe: "sunset silhouette of Niya's brother by the ocean shoreline"
     },
-    "Howth Ireland Aly Rocks": {
-        location: "Howth, Ireland",
-        people: ["Aly"],
-        tags: ["aly", "rocks", "cliffs", "ocean", "adventure", "friend"],
-        vibe: "adventurous portrait of Aly on the cliffs of Howth"
-    },
+
     "Los Angeles Dad Umbrella Bench": {
         location: "Los Angeles, California, USA",
         people: ["Dad"],
