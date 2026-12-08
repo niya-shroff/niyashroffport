@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Send, Github, Linkedin, Instagram, CheckCircle, AlertCircle, Code, TerminalSquare } from 'lucide-react';
+import { Mail, MapPin, Send, Github, Linkedin, Instagram, CheckCircle, AlertCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { EMAIL_CONFIG } from '../utils/emailConfig';
+import SEO from '../components/common/SEO';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -102,14 +103,19 @@ const Contact = () => {
     },
     {
       icon: Instagram,
-      name: 'Instagram',
-      url: 'https://www.instagram.com/newniyas/',
+      name: 'Instagram (@niya.shots)',
+      url: 'https://www.instagram.com/niya.shots/',
       color: 'hover:text-coral'
     }
   ];
 
   return (
     <div className="min-h-screen pt-28 pb-16 bg-transparent relative overflow-hidden">
+      <SEO
+        title="Contact | Niya Shroff"
+        description="Get in touch with Niya Shroff for AI product management, software engineering, photography, or creative collaborations."
+        path="/contact"
+      />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
 
@@ -133,8 +139,7 @@ const Contact = () => {
 
                 <h3 className="text-3xl font-handwriting text-gray-900 dark:text-slate-100 mb-6 font-bold">Let's Connect!</h3>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-sans mb-8">
-                  Whether you have a project in mind, want to collaborate on something creative, or just want to chat about films or coding,
-                  I'd love to hear from you.
+                  Whether you want to talk AI product strategy, agentic systems, software engineering, or creative collaborations in photography and film, I&apos;d love to hear from you.
                 </p>
 
                 {/* Contact Details */}

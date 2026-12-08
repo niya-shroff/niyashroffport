@@ -1,4 +1,5 @@
-import { ChevronDown, MapPin, Camera, BookOpen, Film, PenTool, CodeIcon } from 'lucide-react';
+import { ChevronDown, MapPin, Camera, Sparkles, Film, CodeIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
   return (
@@ -9,32 +10,31 @@ const Hero = () => {
 
             {/* Left - Polaroid Photo Stack & Sticky Notes */}
             <div className="lg:col-span-5 relative perspective-1000 order-2 lg:order-1 mt-12 lg:mt-0 flex justify-center">
-              
               <div className="relative w-full max-w-xs mx-auto">
                 {/* Decorative Sticky Note - Mint (Ideas) */}
                 <div className="absolute -left-12 -top-24 md:-left-24 md:-top-20 w-32 h-32 bg-[#C1F4C5] p-4 shadow-md rotate-[-12deg] rounded-sm border border-black/5 flex flex-col justify-between z-0">
                   <span className="text-[10px] font-mono text-ink/60">#IDEAS</span>
-                  <span className="font-handwriting text-lg text-ink/90 leading-tight"> is coding magic ??</span>
+                  <span className="font-handwriting text-lg text-ink/90 leading-tight">is coding magic ??</span>
                 </div>
 
                 {/* Decorative Sticky Note - Yellow (Currently) */}
                 <div className="absolute -right-12 -bottom-24 md:-right-24 md:-bottom-20 w-36 h-36 bg-[#FFF4B8] p-4 shadow-md rotate-[8deg] rounded-sm border border-black/5 flex flex-col justify-between z-20">
                   <span className="text-[10px] font-mono text-ink/60">#CURRENTLY</span>
-                  <span className="font-handwriting text-lg text-ink/90 leading-tight">working on some pretty cool stuff...</span>
+                  <span className="font-handwriting text-lg text-ink/90 leading-tight">building agentic AI at JPMorganChase</span>
                 </div>
 
                 {/* Main Polaroid Photo - Headshot */}
                 <div className="polaroid-frame rotate-[-3deg] z-10 w-full transition-transform duration-500 hover:rotate-[1deg] hover:scale-105">
-                  {/* Paperclip asset */}
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl drop-shadow-sm select-none z-20">📎</div>
-
                   <div className="relative overflow-hidden aspect-square border border-black/5">
                     <img
                       src="/headshot.jpeg"
-                      alt="Niya Shroff"
+                      alt="Niya Shroff portrait in New York City"
+                      width={600}
+                      height={600}
+                      loading="eager"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
-                    {/* Fujifilm analog leak overlay */}
                     <div className="absolute inset-0 bg-coral/5 mix-blend-color-burn pointer-events-none"></div>
                     <div className="absolute -inset-10 bg-gradient-to-tr from-coral/0 via-pink/10 to-butterYellow/15 opacity-60 mix-blend-screen pointer-events-none animate-pulse"></div>
                   </div>
@@ -48,7 +48,6 @@ const Hero = () => {
                   </div>
                 </div>
               </div>
-
             </div>
 
             {/* Right - Editorial Notebook Card */}
@@ -59,7 +58,7 @@ const Hero = () => {
                 <div className="absolute -top-3 left-1/3 w-28 h-6 bg-pink/20 dark:bg-pink/10 backdrop-blur-[1px] rotate-[-2deg] border border-pink/10 shadow-sm z-20"></div>
 
                 <div className="mb-6">
-                  <span className="mono-accent bg-lavender/30 dark:bg-lavender/10 px-2.5 py-1 rounded text-ink dark:text-lavender"> #1 Smiley Face Fan</span>
+                  <span className="mono-accent bg-lavender/30 dark:bg-lavender/10 px-2.5 py-1 rounded text-ink dark:text-lavender">#1 Smiley Face Fan</span>
                 </div>
 
                 <h1 className="text-4xl md:text-6xl font-bold text-ink dark:text-white mb-6 leading-tight tracking-tight font-serif">
@@ -69,13 +68,13 @@ const Hero = () => {
                 {/* Subtitle list of disciplines with colored accent highlight */}
                 <div className="flex flex-wrap gap-3 mb-6">
                   <span className="highlight-yellow text-ink dark:text-ink font-serif text-sm px-2 py-0.5 flex items-center gap-1.5 shadow-sm">
+                    <Sparkles size={13} /> AI Product Manager
+                  </span>
+                  <span className="highlight-lavender text-ink dark:text-ink font-serif text-sm px-2 py-0.5 flex items-center gap-1.5 shadow-sm">
                     <CodeIcon size={13} /> Engineer
                   </span>
                   <span className="highlight-pink text-ink dark:text-ink font-serif text-sm px-2 py-0.5 flex items-center gap-1.5 shadow-sm">
                     <Camera size={13} /> Photographer
-                  </span>
-                  <span className="highlight-lavender text-ink dark:text-ink font-serif text-sm px-2 py-0.5 flex items-center gap-1.5 shadow-sm">
-                    <BookOpen size={13} /> Writer
                   </span>
                   <span className="highlight-mint text-ink dark:text-ink font-serif text-sm px-2 py-0.5 flex items-center gap-1.5 shadow-sm">
                     <Film size={13} /> Filmmaker
@@ -83,16 +82,16 @@ const Hero = () => {
                 </div>
 
                 <p className="text-slate-600 dark:text-slate-300 mb-8 max-w-xl leading-relaxed text-base">
-                  Transforming ideas into reality through code and creativity. Blending technical expertise with artistic vision to build things that solve problems, or just look really cool.
+                  AI Product Manager and former full-stack software engineer at JPMorganChase. Blending technical depth in agentic AI and systems with creative storytelling through photography, film, and side projects.
                 </p>
 
                 <div className="flex flex-wrap gap-4">
                   <a href="#about" className="btn-primary">
-                   A bit about me...
+                    A bit about me...
                   </a>
-                  <a href="/technical" className="btn-secondary">
+                  <Link to="/projects" className="btn-secondary">
                     View my work
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -110,7 +109,7 @@ const Hero = () => {
 
       {/* Scroll Indicator */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 animate-bounce z-20">
-        <a href="#about" className="text-slate-400 hover:text-coral transition-colors flex flex-col items-center gap-1 group">
+        <a href="#about" aria-label="Scroll down" className="text-slate-400 hover:text-coral transition-colors flex flex-col items-center gap-1 group">
           <span className="font-serif text-xs italic opacity-0 group-hover:opacity-100 transition-opacity">Scroll down</span>
           <ChevronDown size={18} />
         </a>
@@ -120,3 +119,4 @@ const Hero = () => {
 };
 
 export default Hero;
+

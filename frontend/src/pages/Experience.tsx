@@ -1,8 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Calendar, MapPin, Building, ExternalLink, Search, Filter, Briefcase } from 'lucide-react';
+import { Calendar, MapPin, Building, ExternalLink, Search, Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { experiences } from '../data/experience';
+import SEO from '../components/common/SEO';
 
 const Experience = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,25 +26,15 @@ const Experience = () => {
 
   const types = useMemo(() => ['All', ...Array.from(new Set(experiences.map(e => e.type)))], []);
 
-  const getTypeColor = (type: string) => {
-    const colors = {
-      'Seasonal': 'bg-blue-900/30 text-primary border-primary/30',
-      'Part-time': 'bg-green-900/30 text-accent-emerald border-accent-emerald/30',
-      'Internship': 'bg-purple-900/30 text-purple-400 border-purple-400/30',
-      'Research': 'bg-amber-900/30 text-amber-400 border-amber-400/30',
-      'Founder': 'bg-red-900/30 text-accent-crimson border-accent-crimson/30',
-      'Full-time': 'bg-primary/20 text-primary border-primary/50 text-glow'
-    };
-    return colors[type as keyof typeof colors] || 'bg-surfaceHover text-muted border-gray-700';
-  };
-
   const filteredExperiences = useMemo(() => {
+    const query = searchQuery.toLowerCase();
     return experiences.filter(exp => {
       const matchesSearch =
-        exp.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        exp.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        exp.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        exp.technologies.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+        exp.title.toLowerCase().includes(query) ||
+        exp.company.toLowerCase().includes(query) ||
+        (exp.division && exp.division.toLowerCase().includes(query)) ||
+        exp.description.toLowerCase().includes(query) ||
+        exp.technologies.some(t => t.toLowerCase().includes(query));
 
       const matchesType = selectedType === 'All' || exp.type === selectedType;
 
@@ -57,6 +48,12 @@ const Experience = () => {
 
   return (
     <div className="min-h-screen pt-28 pb-16 bg-transparent relative overflow-hidden">
+      <SEO
+        title="Experience | Niya Shroff - AI Product Manager & Software Engineer"
+        description="Career progression of Niya Shroff at JPMorganChase: AI Product Manager in CIB Global Payments, Software Engineer in AWM Private Bank, Software Engineering Internships, and UMass HCI-Vis Research."
+        path="/experience"
+      />
+
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -70,20 +67,21 @@ const Experience = () => {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-ink dark:text-white mb-4 tracking-tight">
-            Work Experience
+            Work &amp; Leadership Experience
           </h1>
 
-          <p className="font-serif italic text-slate-500 text-lg mb-8 max-w-2xl">
-            A chronological timeline of places I've been and things I've built.
+          <p className="font-serif italic text-slate-600 dark:text-slate-400 text-lg mb-8 max-w-2xl">
+            From full-stack software engineering to AI product management, building agentic systems, data platforms, and community initiatives.
           </p>
 
-          {/* Controls - Elegant Card Style */}
+          {/* Controls */}
           <div className="flex flex-col md:flex-row gap-4 bg-white/50 dark:bg-[#1D1A22]/50 p-4 border border-black/5 dark:border-white/5 rounded-2xl max-w-4xl relative">
             <div className="relative flex-grow">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" size={16} />
               <input
                 type="text"
-                placeholder="Search experience by company, skill..."
+                placeholder="Search experience by company, division, or skill..."
+                aria-label="Search experience"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-background border border-black/10 dark:border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-gray-900 dark:text-white font-sans text-sm focus:outline-none focus:border-coral transition-colors"
@@ -94,6 +92,7 @@ const Experience = () => {
               <select
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
+                aria-label="Filter experience by type"
                 className="w-full bg-background border border-black/10 dark:border-white/10 rounded-xl pl-4 pr-8 py-2.5 text-gray-900 dark:text-white font-serif text-sm appearance-none focus:outline-none focus:border-coral transition-colors cursor-pointer capitalize"
               >
                 {types.map(type => (
@@ -109,49 +108,54 @@ const Experience = () => {
           {filteredExperiences.length > 0 ? (
             filteredExperiences.map((exp, index) => (
               <motion.div
-                key={`${exp.company}-${index}`}
+                key={`${exp.company}-${exp.title}-${index}`}
                 id={`exp-${getExperienceIndex(exp)}`}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.06 }}
                 className="relative pl-8 border-l border-black/10 dark:border-white/10 transition-colors duration-300"
               >
                 {/* Timeline node */}
-                <div className="absolute -left-[9px] top-4 w-4 h-4 bg-background border-2 border-coral rounded-full transition-all"></div>
+                <div className={`absolute -left-[9px] top-4 w-4 h-4 bg-background border-2 rounded-full transition-all ${exp.featured ? 'border-coral scale-110' : 'border-coral/70'}`}></div>
 
                 <div className="card pt-8 relative overflow-visible mt-4">
-                  {/* Scrapbook attached note - Polaroid styled sticker */}
-                  <div className="absolute -top-4 -right-4 bg-[#FFFDFB] border border-black/10 p-3 rotate-[3deg] shadow-md max-w-[170px] z-20 rounded-md">
-                    <div className="flex items-center gap-1 font-serif text-xs text-ink/80 border-b border-black/5 pb-1 mb-1">
-                      <Calendar size={12} className="text-coral" />
-                      {exp.period}
+                  {/* Date & Location Sticker */}
+                  <div className="md:absolute md:-top-4 md:-right-4 bg-[#FFFDFB] dark:bg-[#232B3D] border border-black/10 dark:border-white/10 p-3 md:rotate-[2deg] shadow-md md:max-w-[210px] z-20 rounded-md mb-4 md:mb-0">
+                    <div className="flex items-center gap-1.5 font-serif text-xs text-ink/85 dark:text-slate-200 border-b border-black/5 dark:border-white/10 pb-1 mb-1">
+                      <Calendar size={12} className="text-coral shrink-0" />
+                      <span>{exp.period}</span>
                     </div>
-                    <div className="flex items-center gap-1 font-serif text-xs text-ink/80">
-                      <MapPin size={12} className="text-skyBlue" />
-                      {exp.location}
+                    <div className="flex items-center gap-1.5 font-serif text-xs text-ink/80 dark:text-slate-300">
+                      <MapPin size={12} className="text-skyBlue shrink-0" />
+                      <span>{exp.location}</span>
                     </div>
                   </div>
 
-                  <div className="mb-6 border-b border-black/5 dark:border-white/5 pb-4">
+                  <div className="mb-6 border-b border-black/5 dark:border-white/5 pb-4 md:pr-44">
                     <div className="flex items-center gap-3 mb-2 flex-wrap">
                       <h3 className="text-xl font-serif font-bold text-ink dark:text-white leading-tight">{exp.title}</h3>
                       <span className="bg-lavender/30 text-ink dark:text-lavender px-2 py-0.5 rounded text-[11px] font-serif font-medium">
                         {exp.type}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 text-coral font-serif font-medium text-sm">
+                    <div className="flex items-center gap-2 text-coral font-serif font-medium text-sm flex-wrap">
                       <Building size={14} />
-                      <p>{exp.company}</p>
+                      <span>{exp.company}</span>
+                      {exp.division && (
+                        <span className="text-slate-500 dark:text-slate-400 font-normal">
+                          &bull; {exp.division}
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  <p className="text-slate-600 dark:text-slate-300 mb-6 font-sans leading-relaxed text-sm">{exp.description}</p>
+                  <p className="text-slate-700 dark:text-slate-300 mb-6 font-sans leading-relaxed text-sm">{exp.description}</p>
 
                   <div className="mb-6">
-                    <h5 className="font-serif font-semibold text-slate-800 dark:text-slate-200 text-sm mb-3">Key Achievements</h5>
+                    <h4 className="font-serif font-semibold text-slate-800 dark:text-slate-200 text-sm mb-3">Key Contributions &amp; Impact</h4>
                     <ul className="space-y-2">
                       {exp.achievements.map((achievement, achIndex) => (
-                        <li key={achIndex} className="text-slate-600 dark:text-slate-400 text-sm flex items-start gap-2.5">
+                        <li key={achIndex} className="text-slate-600 dark:text-slate-300 text-sm flex items-start gap-2.5">
                           <span className="text-coral mt-1.5 min-w-[6px] h-1.5 bg-coral rounded-full"></span>
                           <span>{achievement}</span>
                         </li>
@@ -183,7 +187,7 @@ const Experience = () => {
                     {exp.technologies.map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="bg-skyBlue/20 text-ink dark:text-skyBlue px-2 py-0.5 rounded text-[11px] font-serif font-medium"
+                        className="bg-skyBlue/20 text-ink dark:text-skyBlue px-2.5 py-0.5 rounded text-[11px] font-sans font-medium"
                       >
                         {tech}
                       </span>

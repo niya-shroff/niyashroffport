@@ -28,6 +28,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/technical" element={<TechnicalProjects />} />
+        <Route path="/projects" element={<TechnicalProjects />} />
         <Route path="/photography" element={<Photography />} />
         <Route path="/videography" element={<Videography />} />
         <Route path="/writing" element={<Writing />} />

@@ -6,6 +6,7 @@ import { experiences } from '../../data/experience';
 import { education } from '../../data/education';
 import { staticWritings } from '../../data/writing';
 import { localPhotos } from '../../data/photography';
+import { featuredProjects } from '../../data/projects';
 
 interface SearchResult {
     id: string | number;
@@ -87,6 +88,20 @@ const GlobalSearch = ({ isOpen, onClose }: GlobalSearchProps) => {
             }
         });
 
+        // Featured Projects
+        featuredProjects.forEach((proj) => {
+            if (matches(proj.title, proj.subtitle, proj.description, ...proj.technologies)) {
+                allResults.push({
+                    id: `featured-${proj.id}`,
+                    title: proj.title,
+                    description: proj.subtitle,
+                    category: 'Projects',
+                    path: '/projects',
+                    icon: Code
+                });
+            }
+        });
+
         // Experience
         experiences.forEach((exp, idx) => {
             if (matches(exp.title, exp.company, exp.description)) {
@@ -111,6 +126,20 @@ const GlobalSearch = ({ isOpen, onClose }: GlobalSearchProps) => {
                     category: 'Education',
                     path: '/education',
                     icon: GraduationCap
+                });
+            }
+        });
+
+        // Featured Projects
+        featuredProjects.forEach(proj => {
+            if (matches(proj.title, proj.subtitle, proj.description, proj.technologies.join(' '))) {
+                allResults.push({
+                    id: `featured-${proj.id}`,
+                    title: proj.title,
+                    description: proj.subtitle,
+                    category: 'Projects',
+                    path: '/technical',
+                    icon: Code
                 });
             }
         });

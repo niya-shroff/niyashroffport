@@ -21,7 +21,6 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Keyboard shortcut for search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -35,7 +34,7 @@ const Header = () => {
 
   const navItems = [
     { path: '/', label: 'HOME' },
-    // Work Dropdown
+    { path: '/about', label: 'ABOUT' },
     {
       label: 'WORK',
       dropdown: [
@@ -44,13 +43,12 @@ const Header = () => {
         { path: '/education', label: 'EDUCATION' },
       ]
     },
-    // Creative Dropdown
     {
       label: 'CREATIVE',
       dropdown: [
-        { path: '/writing', label: 'WRITING' },
         { path: '/photography', label: 'PHOTOGRAPHY' },
         { path: '/videography', label: 'VIDEOGRAPHY' },
+        { path: '/writing', label: 'WRITING' },
       ]
     },
     { path: '/contact', label: 'CONTACT' },
@@ -134,7 +132,7 @@ const Header = () => {
               <button
                 onClick={() => setIsSearchOpen(true)}
                 className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors p-2"
-                aria-label="Search"
+                aria-label="Search portfolio"
               >
                 <Search size={18} />
               </button>
@@ -144,13 +142,13 @@ const Header = () => {
             <div className="w-px h-6 bg-black/10 dark:bg-white/10 mx-4"></div>
 
             <div className="flex items-center space-x-4">
-              <a href="https://github.com/niya-shroff" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors">
+              <a href="https://github.com/niya-shroff" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors">
                 <Github size={18} />
               </a>
-              <a href="https://linkedin.com/in/niya-shroff" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors">
+              <a href="https://www.linkedin.com/in/niyashroff/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors">
                 <Linkedin size={18} />
               </a>
-              <a href="mailto:contact@niyashroff.me" className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors">
+              <a href="mailto:contact@niyashroff.me" aria-label="Email Niya Shroff" className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors">
                 <Mail size={18} />
               </a>
             </div>
@@ -161,12 +159,14 @@ const Header = () => {
             <ThemeToggle />
             <button
               onClick={() => setIsSearchOpen(true)}
+              aria-label="Search portfolio"
               className="text-slate-600 dark:text-slate-300 hover:text-coral transition-colors p-2"
             >
               <Search size={20} />
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
               className="text-slate-600 dark:text-slate-300 hover:text-ink dark:hover:text-white focus:outline-none"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -185,6 +185,7 @@ const Header = () => {
             >
               <div className="container mx-auto px-6 py-6 flex flex-col space-y-6">
                 <NavLink to="/" onClick={() => setIsOpen(false)} className={linkClass}>HOME</NavLink>
+                <NavLink to="/about" onClick={() => setIsOpen(false)} className={linkClass}>ABOUT</NavLink>
 
                 <div className="space-y-3">
                   <div className="font-serif text-coral text-xs tracking-widest uppercase">WORK //</div>

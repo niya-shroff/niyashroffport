@@ -1,20 +1,22 @@
 import Hero from '../sections/Hero';
-import About from './About';
+import About from '../sections/About';
 import Skills from '../sections/Skills';
-// The user asked for "Technical Projects" as a separate page.
-// Maybe Home should just have Hero, About, Skills, and maybe a CTA to projects.
-// The original Projects component might be redundant now. The user said "Merge all technical projects into a single 'Technical Projects' section".
-// So I should probably NOT show the old Projects component on Home, or maybe show a preview?
-// I'll stick to Hero, About, Skills for now.
+import SEO from '../components/common/SEO';
 
 const Home = () => {
-    return (
-        <>
-            <Hero />
-            <About />
-            <Skills />
-        </>
-    );
+  return (
+    <>
+      <SEO
+        title="Niya Shroff - AI Product Manager, Software Engineer & Visual Storyteller"
+        description="Portfolio of Niya Shroff: AI Product Manager in CIB Global Payments at JPMorganChase, former full-stack software engineer, UMass Amherst CS & Economics alumna, builder of VibeMap & Touchless Control, and travel photographer (@niya.shots)."
+        path="/"
+      />
+      <Hero />
+      <About />
+      <Skills />
+    </>
+  );
 };
 
 export default Home;
+

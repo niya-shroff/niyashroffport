@@ -1,0 +1,40 @@
+# Niya Shroff
+
+> AI Product Manager, former full-stack Software Engineer, and travel photographer based in New York City.
+
+## Identity & Positioning
+- **Name:** Niya Shroff
+- **Current Role:** AI Product Manager, CIB Global Payments at JPMorganChase (September 2026 – Present, New York City)
+- **Previous Role:** Software Engineer, AWM Private Bank at JPMorganChase (August 2025 – September 2026, New York City)
+- **Education:** University of Massachusetts Amherst: B.S. Computer Science & B.A. Economics (Dual Degree, Magna Cum Laude, December 2024)
+- **Website:** https://niyashroff.me
+- **Photography & Film:** https://niyashroff.me/photography | Instagram: https://www.instagram.com/niya.shots/ (@niya.shots)
+- **GitHub:** https://github.com/niya-shroff
+- **LinkedIn:** https://www.linkedin.com/in/niyashroff/
+- **Email:** contact@niyashroff.me
+
+## Areas of Expertise
+- **AI & Agentic Systems:** LangChain, LangGraph, MCP, Multi-Agent Systems, RAG, Tool Calling, Agent Evaluation, Context Engineering, Agent Harnesses
+- **Product:** Product Strategy, Roadmapping, Technical Requirements, Product Discovery, Agile Delivery, System Architecture
+- **Languages & Frameworks:** Python, Java, JavaScript/TypeScript, SQL, FastAPI, React, Node.js, Spring Boot
+- **Data & Infrastructure:** MongoDB, Snowflake, Qdrant, AWS, Docker, Terraform, Harness
+
+## Selected Experience
+- **AI Product Manager, CIB Global Payments, JPMorganChase (Sept 2026 – Present):** Building agentic AI capabilities within JPMorgan Access across payment search, payment status, account balances, reporting, and entitlements; defining multi-agent orchestration, permission-aware workflows, agent evaluation frameworks, and retrieval strategies across MongoDB and Snowflake.
+- **Software Engineer, AWM Private Bank, JPMorganChase (Aug 2025 – Sept 2026):** Led rollout of a React/FastAPI business intelligence platform consolidating 10+ dashboards and 1,000+ automated insights; built LangGraph/FastAPI CRM agents; automated Morningstar ETF rating publications and SPAC Beneficial Ownership reporting (100+ hours to ~2 minutes); improved Elasticsearch query performance by 50%.
+
+## Selected Projects
+- **VibeMap (AI Music Discovery Engine):** Semantic music discovery using 384-dimensional embeddings and sub-2ms vector retrieval (Python, FastAPI, Qdrant, Spotify API, LangChain).
+- **Touchless Control (Gesture-Based Input):** Real-time gesture-based cursor control at 30 FPS and under 50ms latency (Python, OpenCV, MediaPipe, Streamlit, WebRTC).
+- **LinkedinScraper:** Full-stack profile extraction application with REST API backend and React frontend (https://github.com/niya-shroff/LinkedinScraper).
+
+## Key Pages
+- [Home](https://niyashroff.me/)
+- [About](https://niyashroff.me/about)
+- [Experience](https://niyashroff.me/experience)
+- [Projects](https://niyashroff.me/projects)
+- [Education](https://niyashroff.me/education)
+- [Photography](https://niyashroff.me/photography)
+- [Videography](https://niyashroff.me/videography)
+- [Writing](https://niyashroff.me/writing)
+- [Contact](https://niyashroff.me/contact)

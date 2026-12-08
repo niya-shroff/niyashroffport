@@ -3,6 +3,7 @@ import { GraduationCap, Award, Calendar, MapPin, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { education } from '../data/education';
+import SEO from '../components/common/SEO';
 
 const Education = () => {
     const location = useLocation();
@@ -23,6 +24,11 @@ const Education = () => {
 
     return (
         <div className="min-h-screen pt-28 pb-16 bg-transparent relative overflow-hidden">
+            <SEO
+                title="Education | Niya Shroff - UMass Amherst CS & Economics"
+                description="Academic background of Niya Shroff: B.S. in Computer Science and B.A. in Economics (Magna Cum Laude, December 2024) from the University of Massachusetts Amherst."
+                path="/education"
+            />
             <div className="container mx-auto px-6 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}

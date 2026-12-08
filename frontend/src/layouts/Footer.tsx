@@ -22,21 +22,31 @@ const Footer = () => {
 
             {/* Quick Links */}
             <div>
-              <h4 className="text-ink dark:text-white font-serif font-semibold text-sm mb-4">Quick Links</h4>
-              <ul className="space-y-3">
+              <h4 className="text-ink dark:text-white font-serif font-semibold text-sm mb-4">Explore</h4>
+              <ul className="space-y-2.5">
                 <li>
                   <Link to="/about" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link to="/technical" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
+                  <Link to="/experience" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
+                    Experience
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/projects" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
                     Projects
                   </Link>
                 </li>
                 <li>
-                  <Link to="/experience" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
-                    Experience
+                  <Link to="/photography" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
+                    Photography
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/writing" className="text-slate-600 dark:text-slate-400 hover:text-coral transition-colors duration-200 font-sans text-sm">
+                    Writing
                   </Link>
                 </li>
                 <li>
@@ -47,14 +57,19 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Capabilities */}
+            {/* Focus Areas */}
             <div>
-              <h4 className="text-ink dark:text-white font-serif font-semibold text-sm mb-4">Capabilities</h4>
+              <h4 className="text-ink dark:text-white font-serif font-semibold text-sm mb-4">Focus Areas</h4>
               <ul className="space-y-3 text-slate-600 dark:text-slate-400 font-sans text-sm">
-                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-skyBlue rounded-full"></div> Software Engineering</li>
-                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-lavender rounded-full"></div> Creative Writing</li>
-                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-coral rounded-full"></div> Film Photography</li>
-                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-pink rounded-full"></div> Video Storytelling</li>
+                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-coral rounded-full"></div> AI Product Management</li>
+                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-skyBlue rounded-full"></div> Agentic Systems &amp; Engineering</li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-lavender rounded-full"></div>
+                  <a href="https://www.instagram.com/niya.shots/" target="_blank" rel="noopener noreferrer" className="hover:text-coral transition-colors">
+                    Travel Photography (@niya.shots)
+                  </a>
+                </li>
+                <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-mint rounded-full"></div> Visual Storytelling &amp; Writing</li>
               </ul>
             </div>
           </div>
@@ -72,7 +87,7 @@ const Footer = () => {
               </div>
 
               <div className="text-slate-500 dark:text-slate-400 text-sm font-sans">
-                &copy; {new Date().getFullYear()} // All rights reserved.
+                &copy; {new Date().getFullYear()} Niya Shroff &bull; All rights reserved.
               </div>
             </div>
           </div>

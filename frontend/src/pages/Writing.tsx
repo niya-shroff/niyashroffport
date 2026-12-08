@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Feather, Search, ExternalLink, Terminal } from 'lucide-react';
 import { staticWritings, WritingItem } from '../data/writing';
+import SEO from '../components/common/SEO';
 
 const Writing = () => {
     const [poems] = useState<WritingItem[]>(staticWritings);
@@ -90,6 +91,11 @@ const Writing = () => {
 
     return (
         <div className="min-h-screen pt-28 pb-16 bg-transparent relative overflow-hidden">
+            <SEO
+                title="Writing | Niya Shroff - Essays, Substack & Poetry"
+                description="Writing, Substack essays, and poetry by Niya Shroff exploring technology, personal reflection, and creative storytelling."
+                path="/writing"
+            />
             <div className="container mx-auto px-6 relative z-10 w-full">
 
                 {/* Header */}
