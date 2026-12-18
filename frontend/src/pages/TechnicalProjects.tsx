@@ -3,6 +3,7 @@ import { Github, ExternalLink, Star, GitFork, Code, Search, Sparkles } from 'luc
 import { motion } from 'framer-motion';
 import { featuredProjects } from '../data/projects';
 import SEO from '../components/common/SEO';
+import { sanitizeExternalUrl } from '../utils/safeUrl';
 
 interface Repo {
     id: number;
@@ -264,37 +265,43 @@ const TechnicalProjects = () => {
                         >
                             {filteredProjects.length > 0 ? (
                                 filteredProjects.map((repo) => (
-                                    <motion.div
-                                        key={repo.id}
-                                        variants={item}
-                                        layout
-                                        className="card bg-white/70 dark:bg-[#1D1A22]/70 border border-black/5 dark:border-white/5 hover:border-coral/30 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group flex flex-col h-full"
-                                    >
-                                        <div className="flex justify-between items-start mb-4">
-                                            <div className="p-2.5 bg-skyBlue/20 rounded-lg text-ink dark:text-white transition-colors">
-                                                <Code size={20} />
-                                            </div>
-                                            <div className="flex gap-3">
-                                                <a
-                                                    href={repo.html_url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    aria-label={`${repo.name} on GitHub`}
-                                                    className="text-slate-400 hover:text-coral transition-colors"
-                                                >
-                                                    <Github size={18} />
-                                                </a>
-                                                <a
-                                                    href={repo.html_url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    aria-label={`Open ${repo.name}`}
-                                                    className="text-slate-400 hover:text-coral transition-colors"
-                                                >
-                                                    <ExternalLink size={18} />
-                                                </a>
-                                            </div>
-                                        </div>
+                                <motion.div
+                                    key={repo.id}
+                                    variants={item}
+                                    layout
+                                    className="card bg-white/70 dark:bg-[#1D1A22]/70 border border-black/5 dark:border-white/5 hover:border-coral/30 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group flex flex-col h-full"
+                                >
+                                    {(() => {
+                                        const safeRepoUrl = sanitizeExternalUrl(repo.html_url);
+                                        return (
+                                            <>
+                                                <div className="flex justify-between items-start mb-4">
+                                                    <div className="p-2.5 bg-skyBlue/20 rounded-lg text-ink dark:text-white transition-colors">
+                                                        <Code size={20} />
+                                                    </div>
+                                                    {safeRepoUrl && (
+                                                        <div className="flex gap-3">
+                                                            <a
+                                                                href={safeRepoUrl}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                aria-label={`${repo.name} on GitHub`}
+                                                                className="text-slate-400 hover:text-coral transition-colors"
+                                                            >
+                                                                <Github size={18} />
+                                                            </a>
+                                                            <a
+                                                                href={safeRepoUrl}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                aria-label={`Open ${repo.name}`}
+                                                                className="text-slate-400 hover:text-coral transition-colors"
+                                                            >
+                                                                <ExternalLink size={18} />
+                                                            </a>
+                                                        </div>
+                                                    )}
+                                                </div>
 
                                         <h3 className="text-xl font-serif font-bold text-ink dark:text-white mb-2 group-hover:text-coral transition-colors break-words">
                                             {repo.name}
@@ -321,7 +328,10 @@ const TechnicalProjects = () => {
                                                 </span>
                                             </div>
                                         </div>
-                                    </motion.div>
+                                            </>
+                                        );
+                                    })()}
+                                </motion.div>
                                 ))
                             ) : (
                                 <div className="col-span-full text-center py-12 text-slate-500 font-serif italic">

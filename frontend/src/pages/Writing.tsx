@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Feather, Search, ExternalLink, Terminal } from 'lucide-react';
 import { staticWritings, WritingItem } from '../data/writing';
 import SEO from '../components/common/SEO';
+import { openSafeExternalUrl } from '../utils/safeUrl';
 
 const Writing = () => {
     const [poems] = useState<WritingItem[]>(staticWritings);
@@ -15,8 +16,14 @@ const Writing = () => {
     useEffect(() => {
         setIsLoading(true);
         fetch('https://substacker-umber.vercel.app/substack/newniyas')
-            .then(res => res.json())
-            .then(data => setSubstackArticles(data.posts || data))
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to fetch substack articles');
+                return res.json();
+            })
+            .then(data => {
+                const posts = data?.posts ?? data;
+                if (Array.isArray(posts)) setSubstackArticles(posts);
+            })
             .catch(err => console.error('Failed to fetch substack articles', err))
             .finally(() => setIsLoading(false));
     }, []);
@@ -174,7 +181,7 @@ const Writing = () => {
                             `}
                                 onClick={() => {
                                     if (item.type === 'substack' && item.url) {
-                                        window.open(item.url, '_blank', 'noopener,noreferrer');
+                                        openSafeExternalUrl(item.url);
                                     } else {
                                         setSelectedPoem(item);
                                     }

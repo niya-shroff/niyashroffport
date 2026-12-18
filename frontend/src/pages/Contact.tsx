@@ -27,11 +27,22 @@ const Contact = () => {
     setSubmitStatus('idle');
 
     try {
+      const name = formData.name.trim().slice(0, 100);
+      const email = formData.email.trim().slice(0, 254);
+      const subject = formData.subject.trim().slice(0, 200);
+      const message = formData.message.trim().slice(0, 5000);
+
+      if (!name || !email || !subject || !message) {
+        setSubmitStatus('error');
+        setIsSubmitting(false);
+        return;
+      }
+
       const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
+        from_name: name,
+        from_email: email,
+        subject,
+        message,
         to_email: 'contact@niyashroff.me'
       };
 
@@ -62,13 +73,13 @@ const Contact = () => {
 
     setTimeout(() => {
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=contact@niyashroff.me&su=${subject}&body=${body}`;
-      window.open(gmailUrl, '_blank');
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     }, 1000);
   };
 
   const handleLocationClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.open('https://maps.google.com/?q=New+York,+NY', '_blank');
+    window.open('https://maps.google.com/?q=New+York,+NY', '_blank', 'noopener,noreferrer');
   };
 
   const contactInfo = [
@@ -214,6 +225,7 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
+                        maxLength={100}
                         disabled={isSubmitting}
                         className="w-full px-4 py-3 bg-background border border-black/10 dark:border-white/10 rounded-xl text-gray-900 dark:text-white font-sans text-sm focus:outline-none focus:border-coral transition-colors duration-200 disabled:opacity-50"
                         placeholder="What should I call you?"
@@ -230,6 +242,7 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
+                        maxLength={254}
                         disabled={isSubmitting}
                         className="w-full px-4 py-3 bg-background border border-black/10 dark:border-white/10 rounded-xl text-gray-900 dark:text-white font-sans text-sm focus:outline-none focus:border-coral transition-colors duration-200 disabled:opacity-50"
                         placeholder="Where should I reply?"
@@ -248,6 +261,7 @@ const Contact = () => {
                       value={formData.subject}
                       onChange={handleInputChange}
                       required
+                      maxLength={200}
                       disabled={isSubmitting}
                       className="w-full px-4 py-3 bg-background border border-black/10 dark:border-white/10 rounded-xl text-gray-900 dark:text-white font-sans text-sm focus:outline-none focus:border-coral transition-colors duration-200 disabled:opacity-50"
                       placeholder="What is this about?"
@@ -264,6 +278,7 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
+                      maxLength={5000}
                       rows={6}
                       disabled={isSubmitting}
                       className="w-full px-4 py-3 bg-background border border-black/10 dark:border-white/10 rounded-xl text-gray-900 dark:text-white font-sans text-sm focus:outline-none focus:border-coral transition-colors duration-200 resize-none disabled:opacity-50"

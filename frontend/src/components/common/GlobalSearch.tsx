@@ -7,6 +7,7 @@ import { education } from '../../data/education';
 import { staticWritings } from '../../data/writing';
 import { localPhotos } from '../../data/photography';
 import { featuredProjects } from '../../data/projects';
+import { openSafeExternalUrl } from '../../utils/safeUrl';
 
 interface SearchResult {
     id: string | number;
@@ -37,7 +38,10 @@ const GlobalSearch = ({ isOpen, onClose }: GlobalSearchProps) => {
             if (projects.length === 0) {
                 setLoadingProjects(true);
                 fetch('https://api.github.com/users/niya-shroff/repos')
-                    .then(res => res.json())
+                    .then(res => {
+                        if (!res.ok) throw new Error('Failed to fetch projects');
+                        return res.json();
+                    })
                     .then(data => {
                         if (Array.isArray(data)) setProjects(data);
                     })
@@ -47,8 +51,14 @@ const GlobalSearch = ({ isOpen, onClose }: GlobalSearchProps) => {
 
             if (substackArticles.length === 0) {
                 fetch('https://substacker-umber.vercel.app/substack/newniyas')
-                    .then(res => res.json())
-                    .then(data => setSubstackArticles(data.posts || data))
+                    .then(res => {
+                        if (!res.ok) throw new Error('Failed to fetch substack articles');
+                        return res.json();
+                    })
+                    .then(data => {
+                        const posts = data?.posts ?? data;
+                        if (Array.isArray(posts)) setSubstackArticles(posts);
+                    })
                     .catch(err => console.error('Failed to fetch substack articles', err));
             }
         }
@@ -211,7 +221,7 @@ const GlobalSearch = ({ isOpen, onClose }: GlobalSearchProps) => {
 
     const handleSelect = (result: SearchResult) => {
         if (result.category === 'Substack' && result.url) {
-            window.open(result.url, '_blank');
+            openSafeExternalUrl(result.url);
         } else {
             // Navigate to path with hash for deep linking
             navigate(`${result.path}#${result.id}`);

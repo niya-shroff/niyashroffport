@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, Github, Star, GitFork, Terminal, Network, Code2 } from 'lucide-react';
+import { sanitizeExternalUrl } from '../utils/safeUrl';
 
 interface GitHubRepo {
   id: number;
@@ -21,8 +22,13 @@ const Projects = () => {
     const fetchGitHubRepos = async () => {
       try {
         const response = await fetch('https://api.github.com/users/niya-shroff/repos?sort=updated&per_page=10');
+        if (!response.ok) {
+          throw new Error('Failed to fetch GitHub repos');
+        }
         const repos = await response.json();
-        setGithubRepos(repos);
+        if (Array.isArray(repos)) {
+          setGithubRepos(repos);
+        }
       } catch (error) {
         console.error('Error fetching GitHub repos:', error);
       } finally {
@@ -179,10 +185,13 @@ const Projects = () => {
               </div>
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {githubRepos.slice(0, 6).map((repo) => (
+                {githubRepos.slice(0, 6).map((repo) => {
+                  const safeRepoUrl = sanitizeExternalUrl(repo.html_url);
+                  if (!safeRepoUrl) return null;
+                  return (
                   <a
                     key={repo.id}
-                    href={repo.html_url}
+                    href={safeRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block bg-surface/50 border border-gray-800 p-5 hover:border-primary/50 hover:bg-surface transition-all duration-300 group relative overflow-hidden"
@@ -219,7 +228,8 @@ const Projects = () => {
                         </div>
                      </div>
                   </a>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

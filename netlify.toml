@@ -4,7 +4,30 @@
   publish = "dist"
   functions = "functions"
 
+# Future Python backend on the same origin (uncomment and set your HTTPS backend URL when added)
+# Place before the SPA fallback so /api/* routes proxy to the backend instead of /index.html.
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://your-python-backend.example.com/api/:splat"
+#   status = 200
+#   force = true
+
+# SPA fallback for client-side React Router routes
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Security headers for all static and SPA responses
+# HSTS starts with a short max-age (300s) for initial HTTPS verification.
+# Once verified (and all subdomains support HTTPS), raise max-age to 31536000.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=300; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://api.github.com https://substacker-umber.vercel.app https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
